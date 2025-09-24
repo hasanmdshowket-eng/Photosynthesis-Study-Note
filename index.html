@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photosynthesis — Study Note (EN–TH, Grade 4 Olympiad)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Minimal fallback if Tailwind CDN is blocked */
+    :root{--bg:#f6fff8;--fg:#0f172a;--card:#ffffff;--muted:#64748b;--brand:#10b981;--accent:#34d399;--warn:#f59e0b;--bad:#ef4444}
+    body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial}
+    .no-tailwind body{background:var(--bg);color:var(--fg)}
+    .no-tailwind .card{background:var(--card);border-radius:16px;padding:16px;border:1px solid #e2e8f0}
+    .shadow-soft{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+    .chip{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:#ecfeff;color:#155e75;font-weight:600;font-size:.8rem}
+    .flip{perspective:1000px}
+    .flip .inner{position:relative;transition:transform .6s;transform-style:preserve-3d}
+    .flip.flipped .inner{transform:rotateY(180deg)}
+    .flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px}
+    .flip .back{transform:rotateY(180deg)}
+    .correct{outline:3px solid #10b981;border-radius:12px}
+    .incorrect{outline:3px solid #ef4444;border-radius:12px}
+    @media print{.noprint{display:none !important} body{background:#fff}}
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-emerald-50 to-green-50 text-slate-800">
+  <div class="max-w-6xl mx-auto p-4 sm:p-8">
+    <!-- Header -->
+    <header class="noprint mb-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-2">
+            <span>🌿 Photosynthesis — Study Note</span>
+            <span class="chip">EN–TH · G4 Olympiad</span>
+          </h1>
+          <p class="text-slate-600">Grade 4 (Age 9) • Asian Science Olympiad practice (G3–G5)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="langMode" class="rounded-xl border px-3 py-2" title="Language mode">
+            <option value="both">EN + TH</option>
+            <option value="en">English only</option>
+            <option value="th">ภาษาไทยเท่านั้น</option>
+          </select>
+          <button id="darkToggle" class="rounded-xl px-3 py-2 bg-slate-800 text-white">Dark</button>
+          <button id="btnPrint" class="rounded-xl px-3 py-2 bg-emerald-600 text-white">Print</button>
+          <button id="btnSave" class="rounded-xl px-3 py-2 bg-slate-600 text-white">Save</button>
+          <button id="btnLoad" class="rounded-xl px-3 py-2 bg-slate-600 text-white">Load</button>
+          <button id="btnReset" class="rounded-xl px-3 py-2 bg-rose-600 text-white">Reset</button>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div class="h-3 w-full bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-500" style="width:0%"></div>
+        </div>
+        <p id="progressText" class="text-xs text-slate-600 mt-1">0/10 checks done</p>
+      </div>
+    </header>
+
+    <!-- Section: Big Idea -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold">1) Big idea — <span class="lang-en">Plants make food with light</span> <span class="lang-th">พืชสร้างอาหารด้วยแสง</span></h2>
+          <p class="mt-2"><span class="lang-en">Photosynthesis = plants use <b>light</b> to make <b>sugar</b> and <b>oxygen</b> from <b>carbon dioxide</b> and <b>water</b>.</span>
+            <span class="lang-th">สังเคราะห์ด้วยแสง = พืชใช้<b>แสง</b>สร้าง<b>น้ำตาล</b>และ<b>ออกซิเจน</b>จาก<b>คาร์บอนไดออกไซด์</b>และ<b>น้ำ</b></span></p>
+          <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-semibold">Word equation · สมการแบบคำ</div>
+            <div class="mt-1 text-lg"><span class="lang-en">Carbon dioxide + Water + Light → Glucose + Oxygen</span> <span class="lang-th">คาร์บอนไดออกไซด์ + น้ำ + แสง → กลูโคส + ออกซิเจน</span></div>
+          </div>
+        </div>
+        <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-2" data-say="#bigIdea">🗣 Read</button>
+      </div>
+      <div id="bigIdea" class="sr-only">Plants use light to make food and oxygen from air and water. In Thai: พืชใช้แสงสร้างอาหารและออกซิเจนจากอากาศและน้ำ</div>
+    </section>
+
+    <!-- Section: Where it happens + simple SVG diagram -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold">2) Where does it happen? — <span class="lang-en">Leaves & chloroplasts</span> <span class="lang-th">ใบและคลอโรพลาสต์</span></h2>
+          <ul class="mt-2 list-disc pl-6">
+            <li><span class="lang-en"><b>Leaves</b> are the plant’s kitchen.</span> <span class="lang-th"><b>ใบไม้</b>คือห้องครัวของพืช</span></li>
+            <li><span class="lang-en">Inside are <b>chloroplasts</b> with <b>chlorophyll</b> that catches light.</span> <span class="lang-th">ภายในมี<b>คลอโรพลาสต์</b>และ<b>คลอโรฟิลล์</b>จับพลังงานแสง</span></li>
+          </ul>
+        </div>
+        <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-2" data-say="#where">🗣 Read</button>
+      </div>
+      <div id="where" class="sr-only">Leaves have chloroplasts with chlorophyll to capture light. ในภาษาไทย: ใบมีคลอโรพลาสต์และคลอโรฟิลล์เพื่อรับแสง</div>
+
+      <!-- Simple diagram -->
+      <div class="mt-4 grid md:grid-cols-2 gap-4 items-center">
+        <svg viewBox="0 0 300 180" class="w-full h-auto">
+          <defs>
+            <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <path d="M20,90 C80,10 220,20 280,90 C220,160 80,170 20,90 Z" fill="url(#leafGrad)" stroke="#065f46" stroke-width="2"/>
+          <!-- midrib -->
+          <line x1="30" y1="90" x2="270" y2="90" stroke="#065f46" stroke-width="2"/>
+          <!-- veins -->
+          <g stroke="#065f46" stroke-width="1">
+            <line x1="80" y1="70" x2="130" y2="50"/>
+            <line x1="120" y1="70" x2="170" y2="50"/>
+            <line x1="160" y1="70" x2="210" y2="50"/>
+            <line x1="80" y1="110" x2="130" y2="130"/>
+            <line x1="120" y1="110" x2="170" y2="130"/>
+            <line x1="160" y1="110" x2="210" y2="130"/>
+          </g>
+          <!-- stomata dots -->
+          <g id="stomataDots" fill="#064e3b">
+            <circle cx="90" cy="80" r="3"/>
+            <circle cx="140" cy="105" r="3"/>
+            <circle cx="200" cy="85" r="3"/>
+          </g>
+          <text x="22" y="28" font-size="12" fill="#065f46">Leaf (ใบ)</text>
+          <text x="180" y="28" font-size="12" fill="#065f46">Chloroplasts (คลอโรพลาสต์)</text>
+          <text x="190" y="170" font-size="12" fill="#065f46">Stomata (ปากใบ)</text>
+        </svg>
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <button id="btnStomata" class="rounded-xl px-3 py-2 bg-emerald-600 text-white">Toggle stomata (เปิด/ปิดปากใบ)</button>
+            <span id="stomataState" class="text-sm text-slate-600">Open เปิด</span>
+          </div>
+          <p class="lang-en">When stomata close, <b>CO₂ intake</b> drops and photosynthesis slows.</p>
+          <p class="lang-th">เมื่อปากใบปิด การรับ<b>คาร์บอนไดออกไซด์</b>ลดลง อัตราการสังเคราะห์ช้าลง</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Inputs & Outputs -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">3) What plants need & make — <span class="lang-en">Inputs & outputs</span> <span class="lang-th">สิ่งที่ต้องใช้และได้</span></h2>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-left border-separate border-spacing-0">
+          <thead class="bg-emerald-100 text-emerald-900">
+            <tr>
+              <th class="p-3">Input / สิ่งที่ต้องใช้</th>
+              <th class="p-3">From / มาจาก</th>
+              <th class="p-3">Output / สิ่งที่ได้</th>
+              <th class="p-3">Used for / ใช้ทำอะไร</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="odd:bg-white even:bg-slate-50">
+              <td class="p-3">Light (แสง)</td>
+              <td class="p-3">Sun (ดวงอาทิตย์)</td>
+              <td class="p-3">Glucose (กลูโคส)</td>
+              <td class="p-3">Energy & growth (พลังงาน/เติบโต)</td>
+            </tr>
+            <tr class="odd:bg-white even:bg-slate-50">
+              <td class="p-3">CO₂ (คาร์บอนไดออกไซด์)</td>
+              <td class="p-3">Air via stomata (อากาศทางปากใบ)</td>
+              <td class="p-3">O₂ (ออกซิเจน)</td>
+              <td class="p-3">Released to air (ปล่อยสู่บรรยากาศ)</td>
+            </tr>
+            <tr class="odd:bg-white even:bg-slate-50">
+              <td class="p-3">Water (น้ำ)</td>
+              <td class="p-3">Roots (ราก)</td>
+              <td class="p-3">—</td>
+              <td class="p-3">Keeps cells firm (คงสภาพเซลล์)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section: Day vs Night -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <h2 class="text-2xl font-bold">4) Day vs Night — <span class="lang-en">When is photosynthesis high?</span> <span class="lang-th">ช่วงไหนสังเคราะห์มาก?</span></h2>
+        <button class="noprint rounded-xl bg-emerald-600 text-white px-3 py-2" data-say="#daynight">🗣 Read</button>
+      </div>
+      <div id="daynight" class="sr-only">Photosynthesis is high during the day with light; at night there is no photosynthesis, but plants still respire.</div>
+      <div class="mt-3 grid md:grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-semibold">Day กลางวัน</div>
+          <p>☀️ <span class="lang-en">High photosynthesis; plant also respires.</span> <span class="lang-th">สังเคราะห์สูง และพืชก็หายใจด้วย</span></p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold">Night กลางคืน</div>
+          <p>🌙 <span class="lang-en">No photosynthesis; plant keeps respiring.</span> <span class="lang-th">ไม่มีการสังเคราะห์ แต่ยังคงหายใจ</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Factors + Simulator -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">5) Factors that change the rate — <span class="lang-en">Try the simulator</span> <span class="lang-th">ลองปรับตัวแปร</span></h2>
+      <p class="mt-2 text-slate-700"><span class="lang-en">Light, CO₂, Water, and Temperature affect photosynthesis. The <b>smallest</b> one often limits the rate.</span> <span class="lang-th">แสง CO₂ น้ำ และอุณหภูมิ มีผลต่ออัตรา โดยมาก<b>ตัวที่น้อยสุด</b>จะเป็นตัวจำกัด</span></p>
+      <div class="mt-4 grid md:grid-cols-2 gap-4 items-center">
+        <div class="space-y-3">
+          <label class="block">☀️ Light แสง <input id="ctlLight" type="range" min="0" max="100" value="70" class="w-full"></label>
+          <label class="block">🫧 CO₂ คาร์บอนไดออกไซด์ <input id="ctlCO2" type="range" min="0" max="100" value="60" class="w-full"></label>
+          <label class="block">💧 Water น้ำ <input id="ctlWater" type="range" min="0" max="100" value="80" class="w-full"></label>
+          <label class="block">🌡️ Temperature อุณหภูมิ <input id="ctlTemp" type="range" min="0" max="100" value="40" class="w-full"></label>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold mb-2">Photosynthesis rate · อัตราการสังเคราะห์</div>
+          <div class="h-4 w-full bg-slate-200 rounded-full overflow-hidden">
+            <div id="rateBar" class="h-full bg-emerald-500" style="width:60%"></div>
+          </div>
+          <p id="limitLabel" class="mt-2 text-sm text-slate-700">Limiting factor: —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Common mix-ups + Memory helpers -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">6) Tips — <span class="lang-en">Common mix-ups & Memory</span> <span class="lang-th">ข้อสับสน & ตัวช่วยจำ</span></h2>
+      <div class="grid md:grid-cols-2 gap-4 mt-2">
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="font-semibold">Common mix-ups ความเข้าใจผิด</div>
+          <ul class="list-disc pl-6 mt-1">
+            <li><b>Plants only give O₂?</b> → They also <i>respire</i> day & night.</li>
+            <li><b>Roots do photosynthesis?</b> → Mainly leaves do, roots lack chloroplasts.</li>
+            <li><b>O₂ comes from CO₂?</b> → O₂ comes from splitting <i>water</i>.</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-semibold">Memory helper ตัวช่วยจำ</div>
+          <p><b>LEAF</b> = <b>L</b>ight + <b>E</b>nergy food + <b>A</b>ir (CO₂) + <b>F</b>resh O₂</p>
+          <p class="text-slate-700">ใบคือ “ครัว” รับแสง + CO₂ + น้ำ → อาหาร + O₂</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Mini-labs -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">7) Mini‑labs — <span class="lang-en">Safe & simple</span> <span class="lang-th">ปลอดภัย ทำง่าย</span></h2>
+      <ol class="list-decimal pl-6 mt-2">
+        <li><b>Bag a Leaf</b>: put a clear bag over a sunny leaf → see tiny water drops (transpiration). ถุงใสครอบใบ → เห็นหยดน้ำ</li>
+        <li><b>Light vs Dark</b>: keep one plant in dark for 2 days → compare color/firmness. ใส่ตู้มืด 2 วัน เทียบสี/ความสด</li>
+      </ol>
+    </section>
+
+    <!-- Section: Quick Checks -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">8) Quick checks — <span class="lang-en">Try 1 step each</span> <span class="lang-th">แบบฝึกหัดสั้น</span></h2>
+      <div class="mt-3 grid md:grid-cols-2 gap-3" id="checks">
+        <!-- Q1 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold">1) Two inputs?</div>
+          <div class="mt-1 flex flex-wrap gap-2" data-answer="CO2,Water">
+            <label class="border rounded-xl px-3 py-1"><input type="checkbox" value="Light"> Light</label>
+            <label class="border rounded-xl px-3 py-1"><input type="checkbox" value="CO2"> CO₂</label>
+            <label class="border rounded-xl px-3 py-1"><input type="checkbox" value="Oxygen"> Oxygen</label>
+            <label class="border rounded-xl px-3 py-1"><input type="checkbox" value="Water"> Water</label>
+          </div>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn>Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Inputs include CO₂ and Water (and Light).</div>
+        </div>
+        <!-- Q2 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold">2) Gas‑swap part?</div>
+          <select class="mt-1 rounded-xl border px-3 py-2">
+            <option value="">— choose —</option>
+            <option>Veins</option>
+            <option>Stomata</option>
+            <option>Roots</option>
+          </select>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="Stomata">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Stomata open and close for gas exchange.</div>
+        </div>
+        <!-- Q3 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold">3) Day or night: fastest photosynthesis?</div>
+          <label class="block mt-1"><input type="radio" name="q3" value="Day"> Day</label>
+          <label class="block"><input type="radio" name="q3" value="Night"> Night</label>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="Day">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Needs light → fastest in daytime.</div>
+        </div>
+        <!-- Q4 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold">4) Circle the output</div>
+          <div class="mt-1 flex flex-wrap gap-2">
+            <button class="rounded-xl border px-3 py-1" data-pick>CO₂</button>
+            <button class="rounded-xl border px-3 py-1" data-pick>Water</button>
+            <button class="rounded-xl border px-3 py-1" data-pick data-answer>Oxygen</button>
+            <button class="rounded-xl border px-3 py-1" data-pick>Soil</button>
+          </div>
+          <div class="text-sm mt-2 hidden" data-expl>Oxygen is released.</div>
+        </div>
+        <!-- Q5 -->
+        <div class="p-3 rounded-xl bg-slate-50 border" data-check>
+          <div class="font-semibold">5) If plant lacks water for a week, the rate…</div>
+          <label class="block mt-1"><input type="radio" name="q5" value="Up"> goes up</label>
+          <label class="block"><input type="radio" name="q5" value="Down"> goes down</label>
+          <button class="mt-2 rounded-xl bg-emerald-600 text-white px-3 py-1" data-checkbtn data-answer="Down">Check</button>
+          <div class="text-sm mt-2 hidden" data-expl>Less water → slower photosynthesis.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Olympiad-style practice with reveal answers -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">9) Olympiad‑style reasoning — <span class="lang-en">Short explanations</span> <span class="lang-th">อธิบายสั้น</span></h2>
+      <div class="mt-3 grid md:grid-cols-2 gap-3">
+        <!-- A -->
+        <div class="p-3 rounded-xl bg-slate-50 border">
+          <div class="font-semibold">A) Sealed jar + sunlight → which gas increases?</div>
+          <textarea class="mt-1 w-full rounded-xl border p-2" rows="3" placeholder="Your idea / คำตอบของหนู"></textarea>
+          <button class="mt-2 rounded-xl bg-amber-500 text-white px-3 py-1" data-reveal>Show sample</button>
+          <div class="hidden mt-2 text-sm" data-sample>Oxygen increases because photosynthesis releases O₂ in light.</div>
+        </div>
+        <!-- B -->
+        <div class="p-3 rounded-xl bg-slate-50 border">
+          <div class="font-semibold">B) Bright vs dim light: who makes more sugar in 30 minutes?</div>
+          <textarea class="mt-1 w-full rounded-xl border p-2" rows="3"></textarea>
+          <button class="mt-2 rounded-xl bg-amber-500 text-white px-3 py-1" data-reveal>Show sample</button>
+          <div class="hidden mt-2 text-sm" data-sample>Bright‑light plant → more light captured → faster photosynthesis.</div>
+        </div>
+        <!-- C -->
+        <div class="p-3 rounded-xl bg-slate-50 border">
+          <div class="font-semibold">C) Hot, dry day → stomata close. Predict CO₂ intake & rate.</div>
+          <textarea class="mt-1 w-full rounded-xl border p-2" rows="3"></textarea>
+          <button class="mt-2 rounded-xl bg-amber-500 text-white px-3 py-1" data-reveal>Show sample</button>
+          <div class="hidden mt-2 text-sm" data-sample>CO₂ intake drops → photosynthesis slows.</div>
+        </div>
+        <!-- D -->
+        <div class="p-3 rounded-xl bg-slate-50 border">
+          <div class="font-semibold">D) Paint leaves airtight (don’t try!). What happens over time?</div>
+          <textarea class="mt-1 w-full rounded-xl border p-2" rows="3"></textarea>
+          <button class="mt-2 rounded-xl bg-amber-500 text-white px-3 py-1" data-reveal>Show sample</button>
+          <div class="hidden mt-2 text-sm" data-sample>Stomata blocked → no gas exchange → plant weakens and may die.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Vocabulary Flashcards -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-4">
+      <h2 class="text-2xl font-bold">10) Vocabulary — <span class="lang-en">Flip the cards</span> <span class="lang-th">พลิกการ์ดคำศัพท์</span></h2>
+      <div class="mt-3 grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="flashcards">
+        <!-- Cards template generated by JS -->
+      </div>
+    </section>
+
+    <!-- Section: Tiny Summary -->
+    <section class="card bg-white rounded-2xl shadow-soft ring-1 ring-slate-200 p-5 mb-6">
+      <h2 class="text-2xl font-bold">11) Tiny summary — <span class="lang-en">One line</span> <span class="lang-th">สรุปบรรทัดเดียว</span></h2>
+      <p class="mt-2 text-lg"><b>Leaves + Light + CO₂ + Water → Sugar + O₂</b></p>
+      <p class="text-slate-700">ใบ + แสง + CO₂ + น้ำ → น้ำตาล + ออกซิเจน</p>
+    </section>
+
+    <footer class="text-center text-slate-500 text-sm noprint">© Photosynthesis Study Note · EN–TH · Built for Grade 4 🌱</footer>
+  </div>
+
+  <script>
+    // ---------- Language toggle ----------
+    const langSel = document.getElementById('langMode');
+    function applyLang(){
+      const mode = langSel.value;
+      document.querySelectorAll('.lang-en').forEach(el=> el.style.display = (mode==='th')? 'none':'inline');
+      document.querySelectorAll('.lang-th').forEach(el=> el.style.display = (mode==='en')? 'none':'inline');
+    }
+    langSel.addEventListener('change', applyLang);
+
+    // ---------- Dark mode ----------
+    const darkBtn = document.getElementById('darkToggle');
+    darkBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('text-slate-100');
+    });
+
+    // ---------- Print ----------
+    document.getElementById('btnPrint').addEventListener('click', ()=> window.print());
+
+    // ---------- Save/Load/Reset ----------
+    function gatherState(){
+      const state = {lang: langSel.value, checks: []};
+      document.querySelectorAll('[data-check]').forEach((box,idx)=>{
+        // store inputs selections
+        const inputs = box.querySelectorAll('input, select');
+        state.checks[idx] = Array.from(inputs).map(i=> (i.type==='checkbox')? i.checked : (i.type==='radio'? i.checked && i.value : i.value));
+      });
+      // sliders
+      state.sim = ['ctlLight','ctlCO2','ctlWater','ctlTemp'].map(id=> document.getElementById(id).value);
+      return state;
+    }
+    function applyState(state){
+      if(!state) return;
+      langSel.value = state.lang || 'both';
+      applyLang();
+      document.querySelectorAll('[data-check]').forEach((box,idx)=>{
+        const arr = state.checks && state.checks[idx] || [];
+        const inputs = box.querySelectorAll('input, select');
+        inputs.forEach((i,k)=>{
+          if(i.type==='checkbox'){ i.checked = !!arr[k]; }
+          else if(i.type==='radio'){ i.checked = !!arr[k]; }
+          else { i.value = arr[k] || ''; }
+        });
+      });
+      if(state.sim){ ['ctlLight','ctlCO2','ctlWater','ctlTemp'].forEach((id,i)=>{ document.getElementById(id).value = state.sim[i];}); updateRate(); }
+      updateProgress();
+    }
+    document.getElementById('btnSave').addEventListener('click', ()=>{
+      localStorage.setItem('photosyn_note_v1', JSON.stringify(gatherState()));
+      alert('Saved! บันทึกแล้ว');
+    });
+    document.getElementById('btnLoad').addEventListener('click', ()=>{
+      const raw = localStorage.getItem('photosyn_note_v1');
+      if(!raw) return alert('No save found.');
+      applyState(JSON.parse(raw));
+      alert('Loaded. โหลดข้อมูลแล้ว');
+    });
+    document.getElementById('btnReset').addEventListener('click', ()=>{ localStorage.removeItem('photosyn_note_v1'); location.reload(); });
+
+    // ---------- Speech (TTS) ----------
+    document.querySelectorAll('[data-say]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-say');
+        const txt = document.querySelector(id)?.textContent || '';
+        const u = new SpeechSynthesisUtterance(txt);
+        // try to pick voice by current language mode
+        const mode = langSel.value;
+        u.lang = (mode==='th')? 'th-TH' : (mode==='en'? 'en-US' : 'en-US');
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      });
+    });
+
+    // ---------- Stomata toggle (diagram) ----------
+    const stomataBtn = document.getElementById('btnStomata');
+    const stomataDots = document.getElementById('stomataDots');
+    const stomataState = document.getElementById('stomataState');
+    let stomataOpen = true;
+    stomataBtn.addEventListener('click', ()=>{
+      stomataOpen = !stomataOpen;
+      stomataDots.setAttribute('fill', stomataOpen? '#064e3b' : '#94a3b8');
+      stomataState.textContent = stomataOpen? 'Open เปิด' : 'Closed ปิด';
+    });
+
+    // ---------- Simulator ----------
+    const sliders = ['ctlLight','ctlCO2','ctlWater','ctlTemp'];
+    sliders.forEach(id=> document.getElementById(id).addEventListener('input', updateRate));
+    function tempEffect(v){
+      // simple bell curve with best ~65
+      const diff = Math.abs(v-65);
+      const eff = Math.max(0, 100 - diff*2); // linear drop
+      return eff;
+    }
+    function updateRate(){
+      const L = +document.getElementById('ctlLight').value;
+      const C = +document.getElementById('ctlCO2').value;
+      const W = +document.getElementById('ctlWater').value;
+      const T = tempEffect(+document.getElementById('ctlTemp').value);
+      const minVal = Math.min(L,C,W,T);
+      const pct = Math.round(minVal);
+      document.getElementById('rateBar').style.width = pct + '%';
+      let limiter = (minVal===L)? 'Light' : (minVal===C)? 'CO₂' : (minVal===W)? 'Water' : 'Temperature';
+      document.getElementById('limitLabel').textContent = 'Limiting factor: ' + limiter;
+    }
+
+    // ---------- Quick checks grading ----------
+    const checksWrap = document.getElementById('checks');
+    checksWrap.querySelectorAll('[data-checkbtn]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const box = btn.closest('[data-check]');
+        let correct=false;
+        const expl = box.querySelector('[data-expl]');
+        const answerAttr = btn.getAttribute('data-answer') || box.querySelector('[data-answer]')?.dataset.answer;
+
+        // three patterns: (1) checkboxes with data-answer="A,B"; (2) select/radio with data-answer on button; (3) pick buttons with [data-answer]
+        if(box.querySelector('input[type=checkbox]')){
+          const want = (box.querySelector('[data-answer]')?.getAttribute('data-answer') || 'CO2,Water').split(',').map(s=>s.trim());
+          const chosen = Array.from(box.querySelectorAll('input[type=checkbox]')).filter(i=>i.checked).map(i=>i.value.trim());
+          // must include both CO2 and Water, and not Oxygen only etc.
+          correct = want.every(w=> chosen.includes(w));
+        } else if (box.querySelector('select')){
+          const sel = box.querySelector('select');
+          correct = sel.value === answerAttr;
+        } else if (box.querySelector('input[type=radio]')){
+          const val = box.querySelector('input[type=radio]:checked')?.value;
+          correct = val === answerAttr;
+        }
+
+        box.classList.remove('correct','incorrect');
+        box.classList.add(correct? 'correct' : 'incorrect');
+        if(expl) expl.classList.remove('hidden');
+        updateProgress();
+      });
+    });
+
+    // click‑to‑pick (Q4)
+    checksWrap.querySelectorAll('[data-pick]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        checksWrap.querySelectorAll('[data-pick]').forEach(b=> b.classList.remove('ring','ring-emerald-400'));
+        btn.classList.add('ring','ring-emerald-400');
+        if(btn.hasAttribute('data-answer')){
+          const box = btn.closest('[data-check]');
+          box.classList.add('correct');
+          const expl = box.querySelector('[data-expl]');
+          if(expl) expl.classList.remove('hidden');
+          updateProgress();
+        } else {
+          const box = btn.closest('[data-check]');
+          box.classList.add('incorrect');
+          const expl = box.querySelector('[data-expl]');
+          if(expl) expl.classList.remove('hidden');
+          updateProgress();
+        }
+      });
+    });
+
+    function updateProgress(){
+      const total = 10; // 5 quick checks + 4 samples revealed + 1 simulator interaction counts when user moves any slider
+      let done = 0;
+      // quick checks considered done if card has correct or incorrect class
+      document.querySelectorAll('[data-check]').forEach(box=>{
+        if(box.classList.contains('correct') || box.classList.contains('incorrect')) done++;
+      });
+      // count revealed samples
+      document.querySelectorAll('[data-sample].shown').forEach(()=> done++);
+      // if user moved any slider from defaults
+      const moved = ['ctlLight','ctlCO2','ctlWater','ctlTemp'].some(id=>{
+        const el = document.getElementById(id);
+        return el.value !== el.defaultValue;
+      });
+      if(moved) done++;
+      const pct = Math.max(0, Math.min(100, Math.round(done/10*100)));
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done}/10 checks done`;
+    }
+
+    // reveal sample answers
+    document.querySelectorAll('[data-reveal]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sample = btn.parentElement.querySelector('[data-sample]');
+        if(sample){ sample.classList.toggle('hidden'); sample.classList.toggle('shown'); }
+        updateProgress();
+      });
+    });
+
+    // ---------- Flashcards ----------
+    const vocab = [
+      {front:'Photosynthesis', back:'สังเคราะห์ด้วยแสง'},
+      {front:'Chlorophyll', back:'คลอโรฟิลล์'},
+      {front:'Chloroplast', back:'คลอโรพลาสต์'},
+      {front:'Stomata', back:'ปากใบ'},
+      {front:'Glucose', back:'กลูโคส'},
+      {front:'Oxygen (O₂)', back:'ออกซิเจน'},
+      {front:'Carbon dioxide (CO₂)', back:'คาร์บอนไดออกไซด์'},
+      {front:'Xylem', back:'ไซเล็ม'},
+      {front:'Guard cells', back:'เซลล์คุมปากใบ'},
+      {front:'Respiration', back:'การหายใจระดับเซลล์'}
+    ];
+    const fcWrap = document.getElementById('flashcards');
+    vocab.forEach(v=>{
+      const card = document.createElement('div');
+      card.className = 'flip cursor-pointer';
+      card.innerHTML = `
+        <div class="inner">
+          <div class="face bg-white border ring-1 ring-slate-200 shadow-soft flex items-center justify-center text-center">${v.front}</div>
+          <div class="face back bg-emerald-600 text-white shadow-soft flex items-center justify-center text-center">${v.back}</div>
+        </div>`;
+      card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+      fcWrap.appendChild(card);
+    });
+
+    // ---------- Init ----------
+    applyLang();
+    updateRate();
+    updateProgress();
+  </script>
+</body>
+</html>
